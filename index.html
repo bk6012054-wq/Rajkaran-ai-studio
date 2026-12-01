@@ -161,6 +161,67 @@ $('make').onclick=async()=>{
   return new Blob([buffer], {
     type: 'audio/wav'
   });
+}async function blobToMp3(blob) {
+  const ctx = new (window.AudioContext || window.webkitAudioContext)();
+
+  const audioBuffer = await ctx.decodeAudioData(
+    await blob.arrayBuffer()
+  );
+
+  const channels = Math.min(audioBuffer.numberOfChannels, 2);
+  const sampleRate = audioBuffer.sampleRate;
+
+  const encoder = new lamejs.Mp3Encoder(
+    channels,
+    sampleRate,
+    128
+  );
+
+  const left = audioBuffer.getChannelData(0);
+  const right = channels > 1
+    ? audioBuffer.getChannelData(1)
+    : null;
+
+  function toInt16(data) {
+    const result = new Int16Array(data.length);
+
+    for (let i = 0; i < data.length; i++) {
+      const s = Math.max(-1, Math.min(1, data[i]));
+      result[i] = s < 0 ? s * 32768 : s * 32767;
+    }
+
+    return result;
+  }
+
+  const left16 = toInt16(left);
+  const right16 = right ? toInt16(right) : null;
+
+  const chunks = [];
+
+  for (let i = 0; i < left16.length; i += 1152) {
+    const l = left16.subarray(i, i + 1152);
+    const r = right16
+      ? right16.subarray(i, i + 1152)
+      : undefined;
+
+    const encoded = encoder.encodeBuffer(l, r);
+
+    if (encoded.length) {
+      chunks.push(new Uint8Array(encoded));
+    }
+  }
+
+  const finalData = encoder.flush();
+
+  if (finalData.length) {
+    chunks.push(new Uint8Array(finalData));
+  }
+
+  await ctx.close();
+
+  return new Blob(chunks, {
+    type: "audio/mpeg"
+  });
 }
 $('download').onclick = async () => {
   if (!mixURL) return;
