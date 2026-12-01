@@ -229,7 +229,7 @@ $('download').onclick = async () => {
   const response = await fetch(mixURL);
   const blob = await response.blob();
 
-  const wav = await blobToWav(blob);
+  const mp3 = await blobToMp3(blob);
   const url = URL.createObjectURL(wav);
 
   const a = document.createElement('a');
