@@ -30,10 +30,10 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 <section class="card">
 <span class="badge">स्टेप 1</span><h2>🎙️ अपनी आवाज़ रिकॉर्ड करें</h2>
 <div class="buttons"><button id="rec">🔴 रिकॉर्ड शुरू करें</button><button id="stop" class="alt" disabled>⏹ रिकॉर्ड रोकें</button></div>
-<div id="status" class="status">तैयार। रिकॉर्डिंग शुरू करने के लिए बटन दबाएँ।</div>
-<audio id="voice" controls></audio>
-<p class="hint">माइक्रोफोन के लिए यह ऐप HTTPS वेबसाइट पर खुलना चाहिए। फोन पूछे तो Microphone → Allow चुनें। अगर आपने डाउनलोड की हुई HTML फाइल सीधे खोली है, तो रिकॉर्डिंग अनुमति काम नहीं कर सकती।</p>
-</section>
+<div id="status" class="status">तैयार करें। रिकॉर्डिंग शुरू करने के लिए बटन दबाएँ।</div>div id="status" class="status">तैयार। रिकॉर्डिंग शुरू करने के लिए बटन दबाएँ।</div>
+<ऑडियो आईडी="वॉयस" नियंत्रण></ऑडियो>audio id="voice" controls></audio>
+<p class="hint">माइक्रोफ़ोन के लिए यह ऐप HTTPS वेबसाइट पर खुलना चाहिए। फ़ोन पूछें तो माइक्रोफ़ोन → Allow चुनें। अगर आपने डाउनलोड की हुई HTML फ़ाइल सीधे खोली है, तो रिकॉर्डिंग की अनुमति काम नहीं कर सकती।</p>p class="hint">माइक्रोफोन के लिए यह ऐप HTTPS वेबसाइट पर खुलना चाहिए। फोन पूछे तो Microphone → Allow चुनें। अगर आपने डाउनलोड की हुई HTML फाइल सीधे खोली है, तो रिकॉर्डिंग अनुमति काम नहीं कर सकती।</p>
+</सेक्शन>section>
 <section class="card">
 <span class="badge">स्टेप 2</span><h2>🎵 बैकग्राउंड म्यूजिक</h2>
 <label>फोन से म्यूजिक फाइल चुनें</label><input id="musicFile" type="file" accept="audio/*">
@@ -177,6 +177,6 @@ $('download').onclick = async () => {
   a.click();
 
   URL.revokeObjectURL(url);
-};()=>{if(!mixURL)return;const a=document.createElement('a');a.href=mixURL;a.download='Rajkaran-AI-Studio-Mix.webm';a.click();};
+};returntortortor;const a=document.createElement('a');a.href=mixURL;a.download='Rajkaran-AI-Studio-Mix.webm';a.click();};
 if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script></body></html>
