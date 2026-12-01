@@ -98,7 +98,68 @@ $('make').onclick=async()=>{
   mr.onstop=()=>{const blob=new Blob(chunks,{type:mr.mimeType||'audio/webm'});if(mixURL)URL.revokeObjectURL(mixURL);mixURL=URL.createObjectURL(blob);$('mix').src=mixURL;$('mix').load();$('download').disabled=false;ac.close();};
   mr.start(250);src.onended=()=>{if(mr.state==='recording')mr.stop();if(mus)mus.stop();};src.start();setStatus('मिक्स तैयार किया जा रहा है…');
  }catch(e){setStatus('मिक्स नहीं बन पाया: '+e.message);}
-};
+};async function blobToWav(blob) {
+  const bytes = await blob.arrayBuffer();
+
+  const ctx = new (window.AudioContext ||
+    window.webkitAudioContext)();
+
+  const audio = await ctx.decodeAudioData(bytes);
+
+  const channels = audio.numberOfChannels;
+  const sampleRate = audio.sampleRate;
+  const samples = audio.length;
+
+  const buffer = new ArrayBuffer(
+    44 + samples * channels * 2
+  );
+
+  const view = new DataView(buffer);
+
+  function writeText(offset, text) {
+    for (let i = 0; i < text.length; i++) {
+      view.setUint8(offset + i, text.charCodeAt(i));
+    }
+  }
+
+  writeText(0, 'RIFF');
+  view.setUint32(4, 36 + samples * channels * 2, true);
+  writeText(8, 'WAVE');
+  writeText(12, 'fmt ');
+  view.setUint32(16, 16, true);
+  view.setUint16(20, 1, true);
+  view.setUint16(22, channels, true);
+  view.setUint32(24, sampleRate, true);
+  view.setUint32(28, sampleRate * channels * 2, true);
+  view.setUint16(32, channels * 2, true);
+  view.setUint16(34, 16, true);
+  writeText(36, 'data');
+  view.setUint32(40, samples * channels * 2, true);
+
+  let offset = 44;
+
+  for (let i = 0; i < samples; i++) {
+    for (let c = 0; c < channels; c++) {
+      let value = audio.getChannelData(c)[i];
+
+      value = Math.max(-1, Math.min(1, value));
+
+      view.setInt16(
+        offset,
+        value < 0 ? value * 32768 : value * 32767,
+        true
+      );
+
+      offset += 2;
+    }
+  }
+
+  await ctx.close();
+
+  return new Blob([buffer], {
+    type: 'audio/wav'
+  });
+}
 $('download').onclick=()=>{if(!mixURL)return;const a=document.createElement('a');a.href=mixURL;a.download='Rajkaran-AI-Studio-Mix.webm';a.click();};
 if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script></body></html>
