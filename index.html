@@ -160,6 +160,21 @@ $('make').onclick=async()=>{
     type: 'audio/wav'
   });
 }
-$('download').onclick=()=>{if(!mixURL)return;const a=document.createElement('a');a.href=mixURL;a.download='Rajkaran-AI-Studio-Mix.webm';a.click();};
+$('download').onclick = async () => {
+  if (!mixURL) return;
+
+  const response = await fetch(mixURL);
+  const blob = await response.blob();
+
+  const wav = await blobToWav(blob);
+  const url = URL.createObjectURL(wav);
+
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'Rajkaran-AI-Studio-Mix.wav';
+  a.click();
+
+  URL.revokeObjectURL(url);
+};()=>{if(!mixURL)return;const a=document.createElement('a');a.href=mixURL;a.download='Rajkaran-AI-Studio-Mix.webm';a.click();};
 if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script></body></html>
