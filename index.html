@@ -230,7 +230,7 @@ $('download').onclick = async () => {
   const blob = await response.blob();
 
   const mp3 = await blobToMp3(blob);
-  const url = URL.createObjectURL(wav);
+ const url = URL.createObjectURL(mp3); 
 
   const a = document.createElement('a');
   a.href = url;
