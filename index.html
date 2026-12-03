@@ -66,7 +66,13 @@ const mime=()=>MediaRecorder.isTypeSupported('audio/webm;codecs=opus')?'audio/we
 $('rec').onclick=async()=>{
  try{
   if(!navigator.mediaDevices?.getUserMedia)throw Error('माइक्रोफोन API उपलब्ध नहीं। HTTPS लिंक में खोलें।');
-  stream=await navigator.mediaDevices.getUserMedia({audio:true});
+  stream=await navigator.mediaDevices.getUserMedia({
+  audio:{
+    echoCancellation:true,
+    noiseSuppression:true,
+    autoGainControl:true
+  }
+});
   const mt=mime();recorder=mt?new MediaRecorder(stream,{mimeType:mt}):new MediaRecorder(stream);
   parts=[];recorder.ondataavailable=e=>{if(e.data?.size)parts.push(e.data)};
   recorder.onstop=()=>{
