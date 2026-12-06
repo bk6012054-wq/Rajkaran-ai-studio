@@ -44,6 +44,10 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 <span class="badge">स्टेप 3</span><h2>🎚️ आवाज़ के इफेक्ट्स</h2>
 <label>Echo: <b id="echoV">0%</b></label><input id="echo" type="range" min="0" max="60" value="0">
 <label>Reverb जैसा हल्का प्रभाव: <b id="reverbV">0%</b></label><input id="reverb" type="range" min="0" max="60" value="0">
+ <label>आवाज़ की पिच: <b id="pitchV">0</b>
+<input id="pitch" type="range" min="-5" max="5" value="0" step="1"
+oninput="document.getElementById('pitchV').textContent=this.value">
+ </label>
 <label>आवाज़ की चमक (EQ): <b id="eqV">0</b></label><input id="eq" type="range" min="-12" max="12" value="0">
 <p class="hint">ये बेसिक ऑडियो इफेक्ट्स हैं। ये अभी AI AutoTune या अपने-आप सुर सुधारने का फीचर नहीं हैं।</p>
 </section>
