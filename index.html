@@ -49,6 +49,12 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 oninput="document.getElementById('pitchV').textContent=this.value">
  </label>
 <label>आवाज़ की चमक (EQ): <b id="eqV">0</b></label><input id="eq" type="range" min="-12" max="12" value="0">
+ <label>🎚️ आवाज़ की गति:
+<b id="speedV">1x</b>
+<input id="speed" type="range"
+min="0.5" max="1.5" value="1" step="0.1"
+oninput="document.getElementById('speedV').textContent=this.value+'x'">
+ </label>
 <p class="hint">ये बेसिक ऑडियो इफेक्ट्स हैं। ये अभी AI AutoTune या अपने-आप सुर सुधारने का फीचर नहीं हैं।</p>
 </section>
 <section class="card">
