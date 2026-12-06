@@ -52,6 +52,13 @@ oninput="document.getElementById('pitchV').textContent=this.value">
 <p class="hint">ये बेसिक ऑडियो इफेक्ट्स हैं। ये अभी AI AutoTune या अपने-आप सुर सुधारने का फीचर नहीं हैं।</p>
 </section>
 <section class="card">
+ <button type="button" class="alt"
+onclick="['pitch','echo','reverb','eq'].forEach(id=>{
+document.getElementById(id).value=0;
+document.getElementById(id+'V').textContent='0';
+})">
+🔄 सभी इफेक्ट रीसेट करें
+</button>
 <span class="badge">स्टेप 4</span><h2>🎧 मिक्स तैयार करें</h2>
 <div class="buttons"><button id="make" class="alt" disabled>मिक्स बनाएं</button><button id="download" disabled>⬇ ऑडियो सेव करें</button></div>
 <audio id="mix" controls></audio>
