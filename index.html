@@ -97,6 +97,7 @@ $('make').onclick=async()=>{
   const ac=new (window.AudioContext||window.webkitAudioContext)();await ac.resume();
   const dest=ac.createMediaStreamDestination(),voiceBuf=await ac.decodeAudioData(await voiceBlob.arrayBuffer());
   const src=ac.createBufferSource();src.buffer=voiceBuf;
+  src.playbackRate.value=Math.pow(2,Number($('pitch').value)/12);
   const eq=ac.createBiquadFilter();eq.type='highshelf';eq.frequency.value=3000;eq.gain.value=Number($('eq').value);
   const dry=ac.createGain();dry.gain.value=1;
   src.connect(eq);eq.connect(dry);dry.connect(dest);
